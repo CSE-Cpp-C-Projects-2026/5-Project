@@ -64,9 +64,60 @@ class blooddonorsystem
 			};
 			cout<<"enter location:";
 			cin>>d.location;
+			d.available=true;
+			donors.push_back(d);
+			cout<<"donar registered successfully!"<<endl;
+	    }
+	    void displaydonors()
+	    {
+	    	if (donors.empty())
+	    	{
+	    		cout<<"no donors available!"<<endl;
 		
-			
-			
-			
+			return;
+		    }
+		    for(donor d : donors)
+		    {
+			cout<<"donor id: "<d.id<<endl;
+			cout<<"name: "<<d.name<<endl;
+			cout<<"age: "<<d.age<<endl;
+			cout<<"bloodgroup: "<<d.bloodgroup<<endl;
+			cout<<"location: "<<d.location<<endl;
+			cout<<"available: "<<(d.available? "yes":"no");
+			cout<<"\n---------------\n";
+		    }
+	    }
+	    void searchdonor()
+	    {
+	    	int id;
+	    	cout<<"enter donor id:";
+	    	cin>>id;
+	    	for(donor d:donors)
+	    	{
+	    		if(d.donor==id)
+	    		{
+	    			cout<<"donor found!"<<endl;
+	    			cout<<"name: "<<d.name<<endl;
+	    			cout<<"bloodgroup: "<<d.bloodgroup<<endl;
+	    			cout<<"location: "<<d.location<<endl;
+	    			cout<<"available: "<<(d.available?"yes":"no")<<endl;	
+				}
+		    }   
 		}
+		void registerrequest()
+		  {
+		  	request r;
+		  	cout<<"enter request id: "<<endl;
+		  	cin>>r.id;
+		  	for(request x:requests)
+		  	{
+		  	if (x.id)	
+		  	{
+		  	cout<<"request id already exists"<<endl;
+	
+		    }
+		}
+	}  
+			
+		
  };
